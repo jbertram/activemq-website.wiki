@@ -193,6 +193,17 @@ Then we have 2 GitHub repos with no corresponding Jira project:
 
 If we migrate to GitHub Issues then all 15 repos will have their _own_ issue tracker. This would certainly be beneficial for the `activemq-cli-tools` and `activemq-website` repos which currently have no corresponding issue tracker, but it might be problematic for NMS especially because it will be hard for users to know exactly which of the 8 issue trackers to use. One way to deal with this would be to retire five of the repos that haven't seen use in awhile (i.e. ems, msmq, stomp, xms, zmq).
 
+### Jira Cleanup
+
+As I understand it, during migration the relevant Jira projects will become read-only and open issues in those projects will be migrated to GitHub Issues with links going both ways (i.e. from Jira to GitHub and from GitHub to Jira). We will almost certainly want to clean-up our Jira projects as much as possible before this migration. Here's a breakdown of the open issues by project:
+
+ - [AMQ](https://issues.apache.org/jira/issues/?jql=project%20%3D%20ARTEMIS%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 488
+ - [ARTEMIS](https://issues.apache.org/jira/issues/?jql=project%20%3D%20ARTEMIS%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 402
+ - [AMQNET](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQNET%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 63
+ - [AMQCPP](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQCPP%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 41
+
+At almost 1,000 total issues this represents a sizable chunk of work. That said, such a migration might provide a much needed impetus to deal with the clutter that has accumulated over the years.
+
 ### Future Considerations
 
  - Do we want to eventually move from away from mailing lists for community interaction to [GitHub Discussions](https://github.com/features/discussions)?
