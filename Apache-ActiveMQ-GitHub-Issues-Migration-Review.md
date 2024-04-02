@@ -1,8 +1,10 @@
-# Migrating from Jira to GitHub Issues
+This is my (Justin Bertram) review of the proposal to migrate the ActiveMQ project from Jira to GitHub for managing issues. I have not yet established an opinion on migrating, and I am not trying to convince anyone one way or the other. My goal here is to present facts and spark discussion around the following questions:
 
-This is my (Justin Bertram) review of the proposal to migrate the ActiveMQ project from Jira to GitHub for managing issues.
+ - What are the problems with Jira?
+ - How are those problems addressed by GitHub Issues?
+ - What are the challenges of migrating?
 
-## Proposals...
+## Proposals
 
 From Matt Pavlovich:
 
