@@ -147,7 +147,7 @@ GitHub can also [automatically generate release notes](https://docs.github.com/e
 
 ### Non-portable Users
 
-As I understand it, anything dealing with user accounts will be broken in the migration since there is no correlation between a Jira account and a GitHub account. For example assignees, reporters, watchers, etc. may make it through a migration (e.g. as a comment on the new GitHub Issue), but those users will stop getting notifications when their corresponding issues are updated, etc. unless perhaps their Jira username and GitHub username happen to be the same thing.
+As I understand it, anything dealing with user accounts will be broken in the migration since there is no correlation between a Jira account and a GitHub account. For example, the _information_ about assignees, reporters, watchers, etc. may make it through a migration (e.g. as a comment on the new GitHub Issue), but those users will stop getting notifications when their corresponding issues are updated, etc. unless perhaps if their Jira and GitHub usernames happen to be the same thing.
 
 ### Issue References
 
@@ -161,3 +161,36 @@ GitHub Issues use a similar numbering scheme but the numbering is _shared_ betwe
 |Issue in a different repository | `<owner>/<repo>#<number>` | `apache/activemq#123`
 
 These references are a key component of the commit messages in most, if not all, our Git repos. We'll need to nail down exactly what syntax those references should use.
+
+### Issue Tracker Proliferation
+
+We currently have [15 GitHub repos](https://activemq.apache.org/contributing) and [4 Jira projects](https://activemq.apache.org/issues). Here's how they map:
+
+ - [AMQ](https://issues.apache.org/jira/projects/AMQ)
+   - [activemq](https://github.com/apache/activemq.git)
+ - [ARTEMIS](https://issues.apache.org/jira/projects/ARTEMIS)
+   - [activemq-artemis](https://github.com/apache/activemq-artemis.git)
+   - [activemq-artemis-examples](https://github.com/apache/activemq-artemis-examples.git)
+   - [activemq-artemis-native](https://github.com/apache/activemq-artemis-native.git)
+ - [NMS](https://issues.apache.org/jira/projects/AMQNET)
+   - [activemq-nms-api](https://github.com/apache/activemq-nms-api.git)
+   - [activemq-nms-amqp](https://github.com/apache/activemq-nms-amqp.git)
+   - [activemq-nms-ems](https://github.com/apache/activemq-nms-ems.git)
+   - [activemq-nms-openwire](https://github.com/apache/activemq-nms-openwire.git)
+   - [activemq-nms-msmq](https://github.com/apache/activemq-nms-msmq.git)
+   - [activemq-nms-stomp](https://github.com/apache/activemq-nms-stomp.git)
+   - [activemq-nms-xms](https://github.com/apache/activemq-nms-xms.git)
+   - [activemq-nms-zmq](https://github.com/apache/activemq-nms-zmq.git)
+ - [CMS](https://issues.apache.org/jira/projects/AMQCPP)
+   - [activemq-cpp](https://github.com/apache/activemq-cpp.git)
+
+Then we have 2 GitHub repos with no corresponding Jira project:
+
+ - [activemq-cli-tools](https://github.com/apache/activemq-cli-tools.git)
+ - [activemq-website](https://github.com/apache/activemq-website.git)
+
+If we migrate to GitHub Issues then all 15 repos will have their _own_ issue tracker. This would certainly be beneficial for the `activemq-cli-tools` and `activemq-website` repos which currently have no corresponding issue tracker, but it might be problematic for NMS especially because it will be hard for users to know exactly which of the 8 issue trackers to use. One way to deal with this would be to retire many of the repos that haven't seen use in awhile.
+
+### Future Considerations
+
+ - Do we want to eventually move from away from mailing lists for community interaction to [GitHub Discussions](https://github.com/features/discussions)?
