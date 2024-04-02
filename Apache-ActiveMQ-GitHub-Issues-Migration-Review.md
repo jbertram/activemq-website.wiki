@@ -191,7 +191,7 @@ Then we have 2 GitHub repos with no corresponding Jira project:
  - [activemq-cli-tools](https://github.com/apache/activemq-cli-tools.git)
  - [activemq-website](https://github.com/apache/activemq-website.git)
 
-If we migrate to GitHub Issues then all 15 repos will have their _own_ issue tracker. This would certainly be beneficial for the `activemq-cli-tools` and `activemq-website` repos which currently have no corresponding issue tracker, but it might be problematic for NMS especially because it will be hard for users to know exactly which of the 8 issue trackers to use. One way to deal with this would be to retire many of the repos that haven't seen use in awhile.
+If we migrate to GitHub Issues then all 15 repos will have their _own_ issue tracker. This would certainly be beneficial for the `activemq-cli-tools` and `activemq-website` repos which currently have no corresponding issue tracker, but it might be problematic for NMS especially because it will be hard for users to know exactly which of the 8 issue trackers to use. One way to deal with this would be to retire many of the repos that haven't seen use in awhile. I think 4 of the 8 would be easy to retire.
 
 ### Future Considerations
 
