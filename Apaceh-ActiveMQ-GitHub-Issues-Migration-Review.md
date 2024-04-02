@@ -1,0 +1,163 @@
+# Migrating from Jira to GitHub Issues
+
+This is my (Justin Bertram) review of the proposal to migrate the ActiveMQ project from Jira to GitHub for managing issues.
+
+## Proposals...
+
+From Matt Pavlovich:
+
+> The tools and platform available to Apache projects via GitHub eliminate the busy work of keeping up with accounts and having to define and agree on any type of rubric — less is best. GitHub also gives us the ability to quickly review an account for validity, age of the account, and other project contributions, etc. This would reduce the workload on ActiveMQ PMC members and lower the barrier for users to start engaging with the ActiveMQ community— win-win!
+
+From JB Onofré:
+
+> Moving from Apache Jira to GitHub Issues. Several Apache projects already use GitHub Issues. At OPS4J we also migrated from Jira to GH Issues. We were able to import everything from Jira without losing data. I think it would also be a good opportunity to do some cleanup, maybe starting with only tickets for 6.x.
+
+## Jira
+
+Jira is an industry standard issue tracking tool. It's used by many (if not most) Apache projects. The ActiveMQ project has been using Jira since the [first issue](https://issues.apache.org/jira/browse/AMQ-1) was created almost two decades ago now. It is used strictly for issue tracking (i.e. no project planning, agile tools, etc.), and it has served well in that capacity.
+
+Apache Jira has solid integration with GitHub. For example, whenever a new pull request is sent to an Apache GitHub project where the Jira ID is present in the commit message then a link is automatically created on the corresponding Jira. Furthermore, when the pull-request is merged a comment is automatically made on the corresponding Jira which includes the commit's ID, author, and message. Here is an example of both:
+
+<img src="jira-github-integration1.png" width="75%" height="auto">
+
+Also, GitHub will pattern-match and automatically link Jira IDs back to Apache Jira. This works in comments on pull-requests, e.g.:
+
+<img src="jira-github-integration2.png" width="75%" height="auto">
+
+On individual commits, e.g.:
+
+<img src="jira-github-integration3.png" width="75%" height="auto">
+
+When looking at a repo, e.g.:
+
+<img src="jira-github-integration4.png" width="75%" height="auto">
+
+And when looking at a list of commits, e.g.:
+
+<img src="jira-github-integration5.png" width="75%" height="auto">
+
+### What's Wrong with Jira?
+
+The problem with Jira is not actually with Jira, per se. The problem is with Jira _user management_. In order to curtail spam [Apache Infra has delegated user account approval to individual projects](https://infra.apache.org/blog/jira-public-signup-disabled.html). This means that in order for users to get a Jira account they must fill out [this form](https://selfserve.apache.org/jira-account.html), and the relevant contents of that form are then submitted to the corresponding PMC for approval. A PMC member must review those details and determine whether or not the request is valid.
+
+This approach has two main drawbacks:
+
+ - Extra work for the PMC
+ - Extra hassle for end-users that must prove they are legitimate
+
+The ActiveMQ PMC has been managing this process with the aforementioned [web form](https://selfserve.apache.org/jira-account.html) since March 2023. Here's an activity breakdown by month since then:
+
+| Month-Year    |    Requests       |   Rejections    |   Approvals  |
+|---------------|-------------------|-----------------|--------------|
+| March-23      |       15          |       6         |       7      |
+| April-23      |       14          |       8         |       6      |
+| May-23        |       15          |       8         |       7      |
+| June-23       |       18          |      10         |       8      |
+| July-23       |       22          |      14         |       8      |
+| August-23     |       19          |      15         |       4      |
+| September-23  |       20          |      17         |       3      |
+| October-23    |       14          |       7         |       7      |
+| November-23   |       24          |      15         |       9      |
+| December-23   |        9          |       4         |       5      |
+| January-24    |       19          |      13         |       6      |
+| February-24   |       16          |      11         |       5      |
+| March-24      |       13          |       5         |       8      |
+| **Totals**    |    **218**        |    **133**      |    **83**    |
+
+That's an approval rate of 38%. It's not clear to me whether this rate is actually high or low. I know from discussions with Apache Infra that they at least had a [captcha](https://en.wikipedia.org/wiki/CAPTCHA) in place to mitigate spam and it was still overwhelmed eventually leading to where we are today. To be clear, **most** of the rejections came from vague requests which lacked enough specificity to distinguish from spam.
+
+I have serviced the vast majority of these requests, and I probably spent about 1 minute on each request on average. With 218 requests over the course of a year that's less than 20 minutes a month which is pretty negligible to me.
+
+## Why Use GitHub Issues?
+
+GitHub is an extremely popular platform for hosting Git repos. At first GitHub only supported a web interface for working directly with Git repos themselves. However, over time they've implemented additional features like issue tracking, for example. The issue tracking feature (known as "GitHub Issues") is simple and effective. A handful of Apache projects have migrated to it in total or in part (e.g. only for specific repos).
+
+That said, the _main_ (although not the only) reason GitHub Issues is view here is as a way to _eliminate the need for the PMC to validate Jira account requests_. By forcing users to have a GitHub account rather than a Jira account in order to report issues the PMC no longer needs to be in the loop. Although spam is still possible on GitHub there is [an existing process](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) to deal with it.
+
+## Migration Challenges
+
+The most basic risks of migrating are the learning curve and the potential inability to perform the same tasks in roughly the same way.
+
+### Categorizing Issues
+
+As a daily user of Jira the first thing I noticed when I started looking more closely at GitHub Issues is that there are very few "fields" for an issue. In Jira you have fields like the following:
+
+ - Details
+     - Type (e.g. Bug, Feature Request, Improvement, Dependency Upgrade, Task, Test, Wish)
+     - Priority (e.g. Trivial, Minor, Major, Critical, Blocker)
+     - Affects Version/s
+     - Component/s
+     - Labels
+     - Status (e.g. Open, In Progress, Reopened, Resolved, Closed)
+     - Resolution (e.g. Unresolved, Fixed, Duplicate, Invalid, Not a Bug, Won't Fix, Abandoned, etc.)
+     - Fix Version/s
+ - People
+     - Assignee
+     - Reporter
+     - Votes
+     - Watchers
+ - Dates
+     - Created
+     - Updated
+
+<img src="jira-fields1.png" width="75%" height="auto">
+
+I regularly use many of these fields when working on, searching for, or sorting issues.
+
+GitHub Issues has the following "fields":
+
+ - Open/Closed
+ - Author
+ - Labels
+ - Projects
+ - Milestone
+ - Assignee
+
+Issues are categorized mostly according to "labels." Labels are completely arbitrary bits of text assigned to issues. The following default labels are available:
+
+ - `bug`
+ - `documentation`
+ - `duplicate`
+ - `enhancement`
+ - `good first issue`
+ - `help wanted`
+ - `invalid`
+ - `question`
+ - `wontfix`
+
+Many projects don't use these labels but instead use their own (e.g. `defect` intead of `bug`, `feature` instead of `enhancement`, etc.). Each label is assigned a color to help with quick identification. This approach provides great flexibility, but I could also see how it might get pretty messy if lots labels were needed on the same issue (e.g. type, priority, status, component).
+
+ActiveMQ has [15 different Git repos](https://activemq.apache.org/contributing) right now, and I think we would want to standardize the label text and color we used for every one to provide a consistent experience across the project.
+
+One of the benefits of Jira's fields is that a large number of issues can be displayed in an easy to use table format. The table allows one to select the exact columns and save the view for later use. One can also sort issues by any field, bulk edit, etc., e.g.:
+
+<img src="jira-fields2.png" width="75%" height="auto">
+
+GitHub Issues has a [simple and powerful search syntax](https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests) similar to Jira's [JQL](https://www.atlassian.com/software/jira/guides/jql/overview#what-is-jql). Custom searches can also be saved for later use, but they aren't as flexible or (in my opinion) as easy to read. There are also some facilities for bulk editing.
+
+### Milestones vs. Versions
+
+GitHub Issues doesn't use versions, per se. It uses "milestones" instead which are not quite the same. It's not clear how the version information will be handled in a migration or how we might associate a GitHub Issue with the version in which it will be fixed.
+
+### Release Notes
+
+In Jira we assign a "Fix Version" to every issue and the generate [release notes](https://issues.apache.org/jira/secure/ReleaseNote.jspa?projectId=12311210&version=12353745) which we link to on the corresponding download page on the website.
+
+GitHub can also [automatically generate release notes](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes), but those release notes aggregate info about _pull requests_ rather than issues.
+
+### Non-portable Users
+
+As I understand it, anything dealing with user accounts will be broken in the migration since there is no correlation between a Jira account and a GitHub account. For example assignees, reporters, watchers, etc. may make it through a migration (e.g. as a comment on the new GitHub Issue), but those users will stop getting notifications when their corresponding issues are updated, etc. unless perhaps their Jira username and GitHub username happen to be the same thing.
+
+### Issue References
+
+Jira issues are referenced with the syntax `<projectName>-<number>` where the `<number>` increases automatically for every new issue created. For example, Classic issue number 123 would be referenced as `AMQ-123` and Artemis issue number 123 would be referenced as `ARTEMIS-123`. It's very simple to identify the project and the specific issue using this syntax, especially when browsing the commit log or a mailing list. As noted previously, these can be automatically linked on GitHub to the corresponding Jira issue when such references appear in PRs, the commit log, etc.
+
+GitHub Issues use a similar numbering scheme but the numbering is _shared_ between issues and pull requests which means the references in GitHub will be somewhat ambiguous since `#123` might reference an issue _or_ a pull request. References use the following syntax:
+
+| Linked issue | Syntax | Example |
+|--------------|--------|---------|
+|Issue in the same repository | `#<number>` | `#123` |
+|Issue in a different repository | `<owner>/<repo>#<number>` | `apache/activemq#123`
+
+These references are a key component of the commit messages in most, if not all, our Git repos. We'll need to nail down exactly what syntax those references should use.
