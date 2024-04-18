@@ -166,19 +166,23 @@ These references are a key component of the commit messages in most, if not all,
 
 ### Issue Tracker Proliferation
 
-We currently have [15 GitHub repos](https://activemq.apache.org/contributing) and [4 Jira projects](https://activemq.apache.org/issues). Here's how they map:
+We currently have [20 GitHub repos](https://activemq.apache.org/contributing) and [6 Jira projects](https://activemq.apache.org/issues). Here's how they map:
 
  - [AMQ](https://issues.apache.org/jira/projects/AMQ)
    - [activemq](https://github.com/apache/activemq.git)
+   - [activemq](https://github.com/apache/activemq-protobuf.git)
+   - [activemq](https://github.com/apache/activemq-activeio.git)
  - [ARTEMIS](https://issues.apache.org/jira/projects/ARTEMIS)
    - [activemq-artemis](https://github.com/apache/activemq-artemis.git)
    - [activemq-artemis-examples](https://github.com/apache/activemq-artemis-examples.git)
    - [activemq-artemis-native](https://github.com/apache/activemq-artemis-native.git)
+   - [activemq-artemis-console-plugin](https://github.com/apache/activemq-artemis-console-plugin.git)
  - [NMS](https://issues.apache.org/jira/projects/AMQNET)
    - [activemq-nms-api](https://github.com/apache/activemq-nms-api.git)
    - [activemq-nms-amqp](https://github.com/apache/activemq-nms-amqp.git)
    - [activemq-nms-ems](https://github.com/apache/activemq-nms-ems.git)
    - [activemq-nms-openwire](https://github.com/apache/activemq-nms-openwire.git)
+   - [activemq-nms-openwire-generator](https://github.com/apache/activemq-nms-openwire-generator.git)
    - [activemq-nms-msmq](https://github.com/apache/activemq-nms-msmq.git)
    - [activemq-nms-stomp](https://github.com/apache/activemq-nms-stomp.git)
    - [activemq-nms-xms](https://github.com/apache/activemq-nms-xms.git)
@@ -187,21 +191,25 @@ We currently have [15 GitHub repos](https://activemq.apache.org/contributing) an
    - [activemq-cpp](https://github.com/apache/activemq-cpp.git)
  - [AMQCLI](https://issues.apache.org/jira/projects/AMQCLI)
    - [activemq-cli-tools](https://github.com/apache/activemq-cli-tools.git)
+ - [OPENWIRE](https://issues.apache.org/jira/projects/OPENWIRE)
+   - [activemq-cli-tools](https://github.com/apache/activemq-openwire.git)
 
 Then we have one GitHub repos with no corresponding Jira project:
 
  - [activemq-website](https://github.com/apache/activemq-website.git)
 
-If we migrate to GitHub Issues then all 15 repos will have their _own_ issue tracker. This would be beneficial for the `activemq-website` repo which currently has no corresponding issue tracker, but it might be problematic for NMS especially because it will be hard for users to know exactly which of the 8 issue trackers to use. One way to deal with this would be to retire five of the repos that haven't seen use in awhile (i.e. ems, msmq, stomp, xms, zmq).
+If we migrate to GitHub Issues then all 20 repos will have their _own_ issue tracker. This would be beneficial for the `activemq-website` repo which currently has no corresponding issue tracker, but it might be problematic for NMS especially because it will be hard for users to know exactly which of the 9 issue trackers to use. One way to deal with this would be to retire five of the repos that haven't seen use in awhile (i.e. ems, openwire-generator, msmq, stomp, xms, zmq).
 
 ### Jira Cleanup
 
 As I understand it, during migration the relevant Jira projects will become read-only and open issues in those projects will be migrated to GitHub Issues with links going both ways (i.e. from Jira to GitHub and from GitHub to Jira). We will almost certainly want to clean-up our Jira projects as much as possible before this migration. Here's a breakdown of the open issues by project:
 
- - [AMQ](https://issues.apache.org/jira/issues/?jql=project%20%3D%20ARTEMIS%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 488
- - [ARTEMIS](https://issues.apache.org/jira/issues/?jql=project%20%3D%20ARTEMIS%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 319
+ - [AMQ](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQ%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 488
+ - [ARTEMIS](https://issues.apache.org/jira/issues/?jql=project%20%3D%20ARTEMIS%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 313
  - [AMQNET](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQNET%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 63
  - [AMQCPP](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQCPP%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 41
+ - [AMQCLI](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQCLI%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 1
+ - [OPENWIRE](https://issues.apache.org/jira/issues/?jql=project%20%3D%20OPENWIRE%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 8
 
 At over 900 total issues this represents a sizable chunk of work. That said, such a migration might provide a much needed impetus to deal with the clutter that has accumulated over the years.
 
