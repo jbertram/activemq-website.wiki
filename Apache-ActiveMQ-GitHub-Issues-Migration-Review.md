@@ -170,8 +170,8 @@ We currently have [20 GitHub repos](https://activemq.apache.org/contributing) an
 
  - [AMQ](https://issues.apache.org/jira/projects/AMQ)
    - [activemq](https://github.com/apache/activemq.git)
-   - [activemq](https://github.com/apache/activemq-protobuf.git)
-   - [activemq](https://github.com/apache/activemq-activeio.git)
+   - [activemq-protobuf](https://github.com/apache/activemq-protobuf.git)
+   - [activemq-activeio](https://github.com/apache/activemq-activeio.git)
  - [ARTEMIS](https://issues.apache.org/jira/projects/ARTEMIS)
    - [activemq-artemis](https://github.com/apache/activemq-artemis.git)
    - [activemq-artemis-examples](https://github.com/apache/activemq-artemis-examples.git)
