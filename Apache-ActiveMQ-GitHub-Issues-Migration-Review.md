@@ -129,7 +129,7 @@ Issues are categorized mostly according to "labels." Labels are completely arbit
 
 Many projects don't use these labels but instead use their own (e.g. `defect` intead of `bug`, `feature` instead of `enhancement`, etc.). Each label is assigned a color to help with quick identification. This approach provides great flexibility, but I could also see how it might get pretty messy if lots labels were needed on the same issue (e.g. type, priority, status, component).
 
-ActiveMQ has [15 different Git repos](https://activemq.apache.org/contributing) right now, and I think we would want to standardize the label text and color we used for every one to provide a consistent experience across the project.
+ActiveMQ has [20 different Git repos](https://activemq.apache.org/contributing) right now, and I think we would want to standardize the label text and color we used for every one to provide a consistent experience across the project.
 
 One of the benefits of Jira's fields is that a large number of issues can be displayed in an easy to use table format. The table allows one to select the exact columns and save the view for later use. One can also sort issues by any field, bulk edit, etc., e.g.:
 
@@ -192,7 +192,7 @@ We currently have [20 GitHub repos](https://activemq.apache.org/contributing) an
  - [AMQCLI](https://issues.apache.org/jira/projects/AMQCLI)
    - [activemq-cli-tools](https://github.com/apache/activemq-cli-tools.git)
  - [OPENWIRE](https://issues.apache.org/jira/projects/OPENWIRE)
-   - [activemq-cli-tools](https://github.com/apache/activemq-openwire.git)
+   - [activemq-openwire](https://github.com/apache/activemq-openwire.git)
 
 Then we have one GitHub repos with no corresponding Jira project:
 
