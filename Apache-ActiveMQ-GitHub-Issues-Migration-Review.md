@@ -204,8 +204,8 @@ If we migrate to GitHub Issues then all 20 repos will have their _own_ issue tra
 
 As I understand it, during migration the relevant Jira projects will become read-only and open issues in those projects will be migrated to GitHub Issues with links going both ways (i.e. from Jira to GitHub and from GitHub to Jira). We will almost certainly want to clean-up our Jira projects as much as possible before this migration. Here's a breakdown of the open issues by project:
 
- - [AMQ](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQ%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 488
- - [ARTEMIS](https://issues.apache.org/jira/issues/?jql=project%20%3D%20ARTEMIS%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 313
+ - [AMQ](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQ%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 490
+ - [ARTEMIS](https://issues.apache.org/jira/issues/?jql=project%20%3D%20ARTEMIS%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 305
  - [AMQNET](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQNET%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 63
  - [AMQCPP](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQCPP%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 41
  - [AMQCLI](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQCLI%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 1
