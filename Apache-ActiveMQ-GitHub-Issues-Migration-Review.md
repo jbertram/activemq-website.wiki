@@ -90,12 +90,12 @@ The ActiveMQ PMC has been managing this process with the aforementioned [web for
 | September-25  |        2          |       2         |       0      |
 | October-25    |        9          |       2         |       7      |
 | November-25   |        6          |       1         |       5      |
-| December-25   |        1          |       0         |       1      |
-| **Totals**    |    **437**        |    **228**      |    **207**    |
+| December-25   |        2          |       1         |       1      |
+| **Totals**    |    **438**        |    **229**      |    **207**    |
 
 That's an approval rate of 47%. It's not clear to me whether this rate is actually high or low. I know from discussions with Apache Infra that they at least had a [captcha](https://en.wikipedia.org/wiki/CAPTCHA) in place to mitigate spam and it was still overwhelmed eventually leading to where we are today. To be clear, **most** of the rejections came from vague requests which lacked enough specificity to distinguish from spam.
 
-I have serviced the vast majority of these requests, and I probably spent about 1 minute on each request on average. With 437 requests over the course of 34 months that's less than 13 minutes a month which is pretty negligible to me.
+I have serviced the vast majority of these requests, and I probably spent about 1 minute on each request on average. With 438 requests over the course of 34 months that's less than 13 minutes a month which is pretty negligible to me.
 
 ## Why Use GitHub Issues?
 
