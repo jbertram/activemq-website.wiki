@@ -18,7 +18,13 @@ From JB Onofré:
 
 Jira is an industry standard issue tracking tool. It's used by many (if not most) Apache projects. The ActiveMQ project has been using Jira since the [first issue](https://issues.apache.org/jira/browse/AMQ-1) was created almost two decades ago now. It is used strictly for issue tracking (i.e. no project planning, agile tools, etc.), and it has served well in that capacity.
 
-Apache Jira has solid integration with GitHub. For example, whenever a new pull request is sent to an Apache GitHub project where the Jira ID is present in the commit message then a link is automatically created on the corresponding Jira. Furthermore, when the pull-request is merged a comment is automatically made on the corresponding Jira which includes the commit's ID, author, and message. Here is an example of both:
+Apache Jira has solid integration with GitHub. This includes:
+
+ - Whenever a new pull request is sent to an Apache GitHub project where the Jira ID is present in the commit message then a link is automatically created on the corresponding Jira. 
+ - If the pull-request is merged, a comment is automatically made on the corresponding Jira which includes the commit's ID, author, and message.
+ - When an event happens on the PR (e.g. comment, merge, etc.) a entry is made in the "Work Log" on the corresponding Jira.
+
+Here's an example of the PR integration: 
 
 <img src="jira-github-integration1.png" width="75%" height="auto">
 
@@ -40,7 +46,7 @@ And when looking at a list of commits, e.g.:
 
 ### What's Wrong with Jira?
 
-The problem with Jira is not actually with Jira, per se. The problem is with Jira _user management_. In order to curtail spam [Apache Infra has delegated user account approval to individual projects](https://infra.apache.org/blog/jira-public-signup-disabled.html). This means that in order for users to get a Jira account they must fill out [this form](https://selfserve.apache.org/jira-account.html), and the relevant contents of that form are then submitted to the corresponding PMC for approval. A PMC member must review those details and determine whether or not the request is valid.
+The main problem with Jira is not actually with Jira, per se. The problem is with Jira _user management_. In order to curtail spam [Apache Infra has delegated user account approval to individual projects](https://infra.apache.org/blog/jira-public-signup-disabled.html). This means that in order for users to get a Jira account they must fill out [this form](https://selfserve.apache.org/jira-account.html), and the relevant contents of that form are then submitted to the corresponding PMC for approval. A PMC member must review those details and determine whether or not the request is valid.
 
 This approach has two main drawbacks:
 
@@ -64,15 +70,36 @@ The ActiveMQ PMC has been managing this process with the aforementioned [web for
 | January-24    |       19          |      13         |       6      |
 | February-24   |       16          |      11         |       5      |
 | March-24      |       13          |       5         |       8      |
-| **Totals**    |    **218**        |    **133**      |    **83**    |
+| April-24      |       18          |       5         |      13      |
+| May-24        |       18          |       5         |      13      |
+| June-24       |       13          |       1         |      12      |
+| July-24       |       12          |       7         |       5      |
+| August-24     |       12          |       7         |       5      |
+| September-24  |       19          |      10         |       9      |
+| October-24    |        9          |       4         |       5      |
+| November-24   |       10          |       3         |       7      |
+| December-24   |        5          |       0         |       5      |
+| January-25    |       10          |       5         |       5      |
+| February-25   |        8          |       4         |       4      |
+| March-25      |        7          |       4         |       3      |
+| April-25      |       14          |       6         |       8      |
+| May-25        |       12          |       3         |       9      |
+| June-25       |        9          |       8         |       1      |
+| July-25       |       17          |      11         |       6      |
+| August-25     |        8          |       7         |       1      |
+| September-25  |        2          |       2         |       0      |
+| October-25    |        9          |       2         |       7      |
+| November-25   |        6          |       1         |       5      |
+| December-25   |        1          |       0         |       1      |
+| **Totals**    |    **437**        |    **228**      |    **207**    |
 
-That's an approval rate of 38%. It's not clear to me whether this rate is actually high or low. I know from discussions with Apache Infra that they at least had a [captcha](https://en.wikipedia.org/wiki/CAPTCHA) in place to mitigate spam and it was still overwhelmed eventually leading to where we are today. To be clear, **most** of the rejections came from vague requests which lacked enough specificity to distinguish from spam.
+That's an approval rate of 47%. It's not clear to me whether this rate is actually high or low. I know from discussions with Apache Infra that they at least had a [captcha](https://en.wikipedia.org/wiki/CAPTCHA) in place to mitigate spam and it was still overwhelmed eventually leading to where we are today. To be clear, **most** of the rejections came from vague requests which lacked enough specificity to distinguish from spam.
 
-I have serviced the vast majority of these requests, and I probably spent about 1 minute on each request on average. With 218 requests over the course of a year that's less than 20 minutes a month which is pretty negligible to me.
+I have serviced the vast majority of these requests, and I probably spent about 1 minute on each request on average. With 437 requests over the course of 34 months that's less than 13 minutes a month which is pretty negligible to me.
 
 ## Why Use GitHub Issues?
 
-GitHub is an extremely popular platform for hosting Git repos. At first GitHub only supported a web interface for working directly with Git repos themselves. However, over time they've implemented additional features like issue tracking, for example. The issue tracking feature (known as "GitHub Issues") is simple and effective. A handful of Apache projects have migrated to it in total or in part (e.g. only for specific repos).
+GitHub is an extremely popular platform for hosting Git repos. At first, GitHub only supported a web interface for working directly with Git repos themselves. However, over time they've implemented additional features like issue tracking, for example. The issue tracking feature (known as "GitHub Issues") is simple and effective. A handful of Apache projects have migrated to it in total or in part (e.g. only for specific repos).
 
 That said, the _main_ (although not the only) reason GitHub Issues is view here is as a way to _eliminate the need for the PMC to validate Jira account requests_. By forcing users to have a GitHub account rather than a Jira account in order to report issues the PMC no longer needs to be in the loop. Although spam is still possible on GitHub there is [an existing process](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) to deal with it.
 
@@ -129,7 +156,7 @@ Issues are categorized mostly according to "labels." Labels are completely arbit
 
 Many projects don't use these labels but instead use their own (e.g. `defect` intead of `bug`, `feature` instead of `enhancement`, etc.). Each label is assigned a color to help with quick identification. This approach provides great flexibility, but I could also see how it might get pretty messy if lots labels were needed on the same issue (e.g. type, priority, status, component).
 
-ActiveMQ has [20 different Git repos](https://activemq.apache.org/contributing) right now, and I think we would want to standardize the label text and color we used for every one to provide a consistent experience across the project.
+ActiveMQ has [15 different Git repos](https://activemq.apache.org/contributing) right now, and I think we would want to standardize the label text and color we used for every one to provide a consistent experience across the project.
 
 One of the benefits of Jira's fields is that a large number of issues can be displayed in an easy to use table format. The table allows one to select the exact columns and save the view for later use. One can also sort issues by any field, bulk edit, etc., e.g.:
 
@@ -140,6 +167,8 @@ GitHub Issues has a [simple and powerful search syntax](https://docs.github.com/
 ### Milestones vs. Versions
 
 GitHub Issues doesn't use versions, per se. It uses "milestones" instead which are not quite the same. It's not clear how the version information will be handled in a migration or how we might associate a GitHub Issue with the version in which it will be fixed.
+
+One GitHub issue cannot be assigned multiple milestones which means that issues needing to be fixed on multiple branches need a new work-flow as compared to current Jira work-flow (which supports multiple "Fix Versions" for any issue).
 
 ### Release Notes
 
@@ -164,19 +193,17 @@ GitHub Issues use a similar numbering scheme but the numbering is _shared_ betwe
 
 These references are a key component of the commit messages in most, if not all, our Git repos. We'll need to nail down exactly what syntax those references should use.
 
+### Issue Requirement
+
+Currently we require a Jira issue to be created for any but the most trivial change. Should we still require a corresponding GitHub Issue for any but the most trivial PR?
+
 ### Issue Tracker Proliferation
 
-We currently have [20 GitHub repos](https://activemq.apache.org/contributing) and [6 Jira projects](https://activemq.apache.org/issues). Here's how they map:
+We currently have [15 active GitHub repos](https://github.com/orgs/apache/repositories?language=&q=activemq&sort=&type=all) and [6 Jira projects](https://activemq.apache.org/issues). Here's how they map:
 
  - [AMQ](https://issues.apache.org/jira/projects/AMQ)
    - [activemq](https://github.com/apache/activemq.git)
    - [activemq-protobuf](https://github.com/apache/activemq-protobuf.git)
-   - [activemq-activeio](https://github.com/apache/activemq-activeio.git)
- - [ARTEMIS](https://issues.apache.org/jira/projects/ARTEMIS)
-   - [activemq-artemis](https://github.com/apache/activemq-artemis.git)
-   - [activemq-artemis-examples](https://github.com/apache/activemq-artemis-examples.git)
-   - [activemq-artemis-native](https://github.com/apache/activemq-artemis-native.git)
-   - [activemq-artemis-console-plugin](https://github.com/apache/activemq-artemis-console-plugin.git)
  - [NMS](https://issues.apache.org/jira/projects/AMQNET)
    - [activemq-nms-api](https://github.com/apache/activemq-nms-api.git)
    - [activemq-nms-amqp](https://github.com/apache/activemq-nms-amqp.git)
@@ -193,25 +220,25 @@ We currently have [20 GitHub repos](https://activemq.apache.org/contributing) an
    - [activemq-cli-tools](https://github.com/apache/activemq-cli-tools.git)
  - [OPENWIRE](https://issues.apache.org/jira/projects/OPENWIRE)
    - [activemq-openwire](https://github.com/apache/activemq-openwire.git)
+ - [AMQWEBSITE](https://issues.apache.org/jira/projects/AMQWEBSITE)
+   - [activemq-website](https://github.com/apache/activemq-website.git)
 
-Then we have one GitHub repos with no corresponding Jira project:
+If we migrate to GitHub Issues then all 15 repos will have their _own_ issue tracker. This would likely be problematic at the very least for NMS repos because it will be hard for users to know exactly which of the 9 trackers to use. One way to deal with this would be to retire five of the repos that haven't seen use in awhile (i.e. `ems`, `openwire-generator`, `msmq`, `stomp`, `xms`, `zmq`).
 
- - [activemq-website](https://github.com/apache/activemq-website.git)
-
-If we migrate to GitHub Issues then all 20 repos will have their _own_ issue tracker. This would be beneficial for the `activemq-website` repo which currently has no corresponding issue tracker, but it might be problematic for NMS especially because it will be hard for users to know exactly which of the 9 issue trackers to use. One way to deal with this would be to retire five of the repos that haven't seen use in awhile (i.e. ems, openwire-generator, msmq, stomp, xms, zmq).
+This tracker proliferation may also make it more difficult to stay on top of issues since it will require visiting more individual trackers.
 
 ### Jira Cleanup
 
 As I understand it, during migration the relevant Jira projects will become read-only and open issues in those projects will be migrated to GitHub Issues with links going both ways (i.e. from Jira to GitHub and from GitHub to Jira). We will almost certainly want to clean-up our Jira projects as much as possible before this migration. Here's a breakdown of the open issues by project:
 
- - [AMQ](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQ%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 491
- - [ARTEMIS](https://issues.apache.org/jira/issues/?jql=project%20%3D%20ARTEMIS%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 299
- - [AMQNET](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQNET%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 63
- - [AMQCPP](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQCPP%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 41
+ - [AMQ](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQ%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 554
+ - [AMQNET](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQNET%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 66
+ - [AMQCPP](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQCPP%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 46
  - [AMQCLI](https://issues.apache.org/jira/issues/?jql=project%20%3D%20AMQCLI%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 1
- - [OPENWIRE](https://issues.apache.org/jira/issues/?jql=project%20%3D%20OPENWIRE%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 8
+ - [OPENWIRE](https://issues.apache.org/jira/issues/?jql=project%20%3D%20OPENWIRE%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 10
+ - [AMQWEBSITE](https://issues.apache.org/jira/issues/?jql=project%20%3D%AMQWEBSITE%20AND%20status%20in%20(Open%2C%20%22In%20Progress%22%2C%20Reopened)%20AND%20resolution%20%3D%20Unresolved) - 0
 
-At over 900 total issues this represents a sizable chunk of work. That said, such a migration might provide a much needed impetus to deal with the clutter that has accumulated over the years.
+At over 670 total issues, this represents a sizable chunk of work. That said, such a migration might provide a much needed impetus to deal with the clutter that has accumulated over the years.
 
 ### Future Considerations
 
